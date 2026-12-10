@@ -23,6 +23,10 @@ flutter doctor -v
 unzip -q "$root/HYRAM_GOLF_RC24_SOURCE.zip" -d "$work"
 cd "$work/hyram_rc9"
 patch --batch --forward -p1 < "$root/qa/rc24-ui-fixes.patch"
+# Apply the same UI changes as the Android QA workflow before generating the runner.
+python3 "$root/qa/apply_light_premium.py"
+python3 "$root/qa/install_inquiry_screen.py"
+python3 "$root/qa/verify_light_premium.py"
 flutter create . --platforms=android --org com.hyram --project-name hyram_golf
 python3 tool/configure_mobile_hosts.py android
 # Match the Android settings used by the CI workflow.
